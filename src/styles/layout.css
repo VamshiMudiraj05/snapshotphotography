@@ -1203,6 +1203,14 @@ body.has-contact-drawer #main-shell {
   white-space: nowrap;
 }
 
+.portfolio-more-wrap {
+  margin-top: calc(32 * var(--u));
+  padding-top: calc(24 * var(--u));
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  justify-content: center;
+}
+
 @media (max-width: 1024px) {
   .portfolio-section {
     padding: 56px var(--margin);

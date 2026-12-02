@@ -1,9 +1,26 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { filmsCatalog, portfolioCategories, portfolioItems } from '../data/portfolio';
 import { useReveal } from '../hooks/useReveal';
 
+function getInitialCount() {
+  if (typeof window === 'undefined') return 6;
+  return window.innerWidth <= 640 ? 4 : 6;
+}
+
 export function PortfolioSection({ activeCategory, onCategoryChange, onOpenViewer }) {
   const [headerRef, headerVisible] = useReveal();
+  const [expanded, setExpanded] = useState(false);
+  const [initialCount, setInitialCount] = useState(getInitialCount);
+
+  useEffect(() => {
+    const onResize = () => setInitialCount(getInitialCount());
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  useEffect(() => {
+    setExpanded(false);
+  }, [activeCategory]);
 
   const filteredItems = useMemo(() => {
     if (activeCategory === 'films') {
@@ -16,10 +33,25 @@ export function PortfolioSection({ activeCategory, onCategoryChange, onOpenViewe
       }));
     }
     if (activeCategory === 'all') {
-      return portfolioItems;
+      // Surface one standout work from each category first when viewing All Work
+      const order = ['weddings', 'pre-wedding', 'birthdays', 'portraits', 'events'];
+      const leadIds = new Set();
+      const leads = [];
+      for (const cat of order) {
+        const match = portfolioItems.find((item) => item.category === cat);
+        if (match) {
+          leadIds.add(match.id);
+          leads.push(match);
+        }
+      }
+      return [...leads, ...portfolioItems.filter((item) => !leadIds.has(item.id))];
     }
     return portfolioItems.filter((item) => item.category === activeCategory);
   }, [activeCategory]);
+
+  const hasMore = filteredItems.length > initialCount;
+  const visibleItems = expanded ? filteredItems : filteredItems.slice(0, initialCount);
+  const remainingCount = filteredItems.length - visibleItems.length;
 
   return (
     <section
@@ -37,7 +69,8 @@ export function PortfolioSection({ activeCategory, onCategoryChange, onOpenViewe
             Selected Portfolio
           </h2>
           <p className="label-sm" style={{ marginTop: '10px' }} aria-live="polite">
-            Showing {filteredItems.length} {filteredItems.length === 1 ? 'Work' : 'Works'}
+            Showing {visibleItems.length} of {filteredItems.length}{' '}
+            {filteredItems.length === 1 ? 'Work' : 'Works'}
           </p>
         </div>
       </div>
@@ -58,7 +91,7 @@ export function PortfolioSection({ activeCategory, onCategoryChange, onOpenViewe
       </div>
 
       <div className="portfolio-grid">
-        {filteredItems.map((item, idx) => {
+        {visibleItems.map((item, idx) => {
           const mediaSrc = item.isFilm ? item.poster : item.src;
           return (
             <button
@@ -91,6 +124,21 @@ export function PortfolioSection({ activeCategory, onCategoryChange, onOpenViewe
           );
         })}
       </div>
+
+      {hasMore && (
+        <div className="portfolio-more-wrap">
+          <button
+            type="button"
+            className="editorial-btn"
+            aria-expanded={expanded}
+            onClick={() => setExpanded((prev) => !prev)}
+          >
+            {expanded
+              ? 'Show Less'
+              : `Show More (+${remainingCount} ${remainingCount === 1 ? 'Work' : 'Works'})`}
+          </button>
+        </div>
+      )}
     </section>
   );
 }
