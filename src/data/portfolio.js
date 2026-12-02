@@ -272,7 +272,7 @@ export const portfolioCategories = [
   { id: 'birthdays', label: 'Birthdays' },
   { id: 'events', label: 'Events' },
   { id: 'portraits', label: 'Portraits' },
-  { id: 'films', label: 'Cinematic Films' },
+  { id: 'films', label: 'Cinematic Expert' },
 ];
 
 export const portfolioItems = [

@@ -2,7 +2,7 @@ import { studioConfig } from '../config/studio';
 import { useReveal } from '../hooks/useReveal';
 import charminarPortrait from '../../Assets/CyJGiClvqdR-02.jpg';
 
-export function AboutSection({ onOpenContact, onNavigate }) {
+export function AboutSection({ onNavigate }) {
   const [ref, isVisible] = useReveal();
 
   return (
@@ -23,6 +23,21 @@ export function AboutSection({ onOpenContact, onNavigate }) {
           <p className="about-copy">
             Every celebration is photographed with respect for light, tradition, and the quiet unguarded expressions that make each story unmistakably yours.
           </p>
+
+          <div className="about-founder-card">
+            <div className="about-founder-meta">
+              <span className="label-sm">Founder &amp; Lead Photographer</span>
+              <strong>{studioConfig.founderName}</strong>
+            </div>
+            <a
+              href={studioConfig.founderInstagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="editorial-link"
+            >
+              Instagram {studioConfig.founderInstagramHandle}
+            </a>
+          </div>
 
           <div className="about-photo-frame">
             <img
@@ -59,37 +74,76 @@ export function AboutSection({ onOpenContact, onNavigate }) {
       <footer className="colophon-cta" aria-labelledby="cta-heading">
         <div>
           <span className="label-sm" style={{ color: 'rgba(238, 226, 197, 0.85)' }}>
-            Bookings &amp; Availability
+            Direct Bookings &amp; Availability
           </span>
           <h2 id="cta-heading" className="h1" style={{ marginTop: '10px' }}>
             Have a Date?
           </h2>
-          <p style={{ marginTop: '16px', maxWidth: '42ch', lineHeight: 1.5 }}>
-            Share your event date, venue, and preferred coverage so we can check availability across {studioConfig.region}.
+          <p style={{ marginTop: '16px', maxWidth: '46ch', lineHeight: 1.5 }}>
+            Call, text on WhatsApp, or email directly with your event date, location, and coverage needs across {studioConfig.region}.
           </p>
+          <div className="colophon-contact-line">
+            <a href={studioConfig.phoneHref} className="editorial-link">
+              {studioConfig.phoneDisplay}
+            </a>
+            <a href={studioConfig.emailHref} className="editorial-link">
+              {studioConfig.email}
+            </a>
+          </div>
         </div>
 
         <div className="colophon-actions">
-          <button
-            type="button"
+          <a
+            href={studioConfig.phoneHref}
             className="editorial-btn"
             style={{ background: '#000', borderColor: '#000' }}
-            onClick={() => onOpenContact('Wedding Photography')}
           >
-            Open Booking Enquiry
-          </button>
+            Call Now
+          </a>
+          <a
+            href={`https://wa.me/${studioConfig.whatsappNumber}`}
+            target="_blank"
+            rel="noreferrer"
+            className="editorial-btn"
+          >
+            WhatsApp
+          </a>
+          <a
+            href={studioConfig.emailHref}
+            className="editorial-btn"
+          >
+            Email
+          </a>
+          <a
+            href={studioConfig.youtubeUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="editorial-btn"
+          >
+            YouTube
+          </a>
           <a
             href={studioConfig.instagramUrl}
             target="_blank"
             rel="noreferrer"
             className="editorial-btn"
           >
-            Instagram {studioConfig.instagramHandle}
+            Instagram
           </a>
         </div>
 
         <div className="colophon-bottom">
-          <span>{studioConfig.brandName} &bull; {studioConfig.region}</span>
+          <span>
+            {studioConfig.brandName} &bull; Founder:{' '}
+            <a
+              href={studioConfig.founderInstagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="editorial-link"
+            >
+              {studioConfig.founderName} ({studioConfig.founderInstagramHandle})
+            </a>
+          </span>
           <button
             type="button"
             className="editorial-link"

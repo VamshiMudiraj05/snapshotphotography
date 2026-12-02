@@ -1376,6 +1376,40 @@ body.has-contact-drawer #main-shell {
   font-size: clamp(15px, calc(16 * var(--u)), 18px);
 }
 
+.about-founder-card {
+  padding: 16px 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  max-width: 440px;
+}
+
+.about-founder-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.about-founder-meta strong {
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.colophon-contact-line {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
 .about-faq {
   grid-column: 4 / span 3;
 }

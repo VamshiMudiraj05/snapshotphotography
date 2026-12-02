@@ -98,75 +98,57 @@
   font-size: 13px;
 }
 
-/* Booking Form */
-.booking-form {
+/* Direct Booking Panel (No Forms — Direct Call, WhatsApp & Email) */
+.booking-direct-card {
   background: rgba(10, 9, 9, 0.88);
   border: 1px solid var(--hairline);
-  padding: clamp(20px, 3vw, 34px);
+  padding: clamp(22px, 3.2vw, 38px);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 22px;
 }
 
-.form-grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.field label {
+.booking-context-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 6px 12px;
+  border: 1px solid var(--hairline-strong);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--ink-muted);
-}
-
-.field input,
-.field select,
-.field textarea {
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 12px;
-  background: #070606;
-  border: 1px solid var(--hairline);
   color: var(--ink-cream);
-  font-size: 14px;
-  border-radius: 0;
-  transition: border-color 0.25s ease;
 }
 
-.field textarea {
-  min-height: 88px;
-  resize: vertical;
+.booking-channel {
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.field input:focus,
-.field select:focus,
-.field textarea:focus {
-  border-color: var(--ink-cream);
-  outline: none;
+.booking-channel-value {
+  font-size: clamp(20px, 2.5vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  word-break: break-word;
+  transition: color 0.25s ease;
 }
 
-.field-error {
-  font-size: 12px;
-  color: #ff6b6b;
+.booking-channel-value:hover {
+  color: var(--bg-crimson);
 }
 
 .booking-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 .booking-feedback {
-  padding: 12px 14px;
+  padding: 10px 14px;
   border: 1px solid var(--hairline-strong);
   background: rgba(213, 3, 5, 0.14);
   font-size: 13px;
@@ -184,9 +166,6 @@
     padding-top: 12px;
     padding-bottom: 48px;
     align-items: start;
-  }
-  .form-grid-2 {
-    grid-template-columns: 1fr;
   }
 }
 

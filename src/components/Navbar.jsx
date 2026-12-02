@@ -170,9 +170,17 @@ export function Navbar({
         </div>
 
         <div className="mobile-menu-footer">
-          <a href={studioConfig.instagramUrl} target="_blank" rel="noreferrer" className="editorial-link">
-            Instagram
-          </a>
+          <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
+            <a href={studioConfig.instagramUrl} target="_blank" rel="noreferrer" className="editorial-link">
+              Instagram
+            </a>
+            <a href={studioConfig.youtubeUrl} target="_blank" rel="noreferrer" className="editorial-link">
+              YouTube
+            </a>
+            <a href={studioConfig.founderInstagramUrl} target="_blank" rel="noreferrer" className="editorial-link">
+              Founder
+            </a>
+          </div>
           <span>{studioConfig.shortRegion}</span>
         </div>
       </div>

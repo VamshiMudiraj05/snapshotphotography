@@ -104,13 +104,10 @@ export function App() {
 
         <ServicesSection onEnquireService={openContact} />
 
-        <AboutSection onOpenContact={openContact} onNavigate={navigateTo} />
+        <AboutSection onNavigate={navigateTo} />
       </main>
 
-      <FooterBar
-        activeSectionLabel={SECTIONS[activeIndex]?.label || 'Home'}
-        onOpenContact={openContact}
-      />
+      <FooterBar activeSectionLabel={SECTIONS[activeIndex]?.label || 'Home'} />
 
       <ContactDrawer
         isOpen={contactOpen}

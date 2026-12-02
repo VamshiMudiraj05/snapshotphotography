@@ -42,7 +42,7 @@ export function ServicesSection({ onEnquireService }) {
                 className="editorial-btn"
                 onClick={() => onEnquireService(service.name)}
               >
-                Enquire
+                Book
               </button>
             </li>
           ))}

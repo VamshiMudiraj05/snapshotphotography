@@ -140,7 +140,7 @@ export function LightboxViewer({ selection, setSelection, onEnquire }) {
                 onEnquire(service);
               }}
             >
-              Enquire Similar Shoot
+              Book Similar Shoot
             </button>
           </div>
         </div>

@@ -58,7 +58,7 @@ export function Hero({ onOpenViewer, onOpenContact, onNavigate }) {
       <div className="hero-subtitle-grid">
         <div className="h3 line-right">{studioConfig.region}</div>
         <div className="h3 line-center">Weddings &bull; Pre-Wedding</div>
-        <div className="h3">Cinematography &amp; Portraits</div>
+        <div className="h3">Cinematic Expert &amp; Portraits</div>
         <div className="hero-controls">
           <button
             type="button"
@@ -79,7 +79,7 @@ export function Hero({ onOpenViewer, onOpenContact, onNavigate }) {
             className="editorial-btn editorial-btn--crimson"
             onClick={() => onOpenContact('Wedding Photography')}
           >
-            Enquire Now
+            Book a Shoot
           </button>
         </div>
       </div>
