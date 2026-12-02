@@ -1,0 +1,48 @@
+@font-face {
+  font-family: "Founders Grotesk";
+  font-display: swap;
+  src: url("../assets/fonts/FoundersGrotesk-Medium.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Exact UI Reference Palette */
+  --bg-black: #000000;
+  --bg-surface: #0a0909;
+  --bg-crimson: rgb(213, 3, 5);
+  --bg-crimson-deep: #850305;
+  --ink-cream: rgb(238, 226, 197);
+  --ink-muted: rgba(238, 226, 197, 0.74);
+  --ink-subtle: rgba(238, 226, 197, 0.48);
+  --hairline: rgba(238, 226, 197, 0.22);
+  --hairline-strong: rgba(238, 226, 197, 0.55);
+
+  /* Reference proportional desktop unit (1px at 1600px) */
+  --u: clamp(0.75px, 0.0625vw, 1.15px);
+  --margin: calc(20 * var(--u));
+  --gap: calc(20 * var(--u));
+  --column: calc((100vw - var(--margin) * 2 - var(--gap) * 5) / 6);
+
+  /* Typography */
+  --font-display: "Founders Grotesk", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Founders Grotesk", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+
+  /* Reference Motion Curves */
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-curtain: cubic-bezier(0.6, 0.14, 0, 1);
+  --ease-underline: cubic-bezier(0.35, 0.42, 0, 1);
+
+  /* Layout Heights */
+  --mobile-bar-height: 52px;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --margin: 15px;
+    --gap: 10px;
+    --column: calc((100vw - var(--margin) * 2 - var(--gap) * 5) / 6);
+  }
+}

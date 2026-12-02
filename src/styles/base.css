@@ -1,0 +1,300 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background: var(--bg-black);
+  color: var(--ink-cream);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-black);
+  color: var(--ink-cream);
+  font-family: var(--font-body);
+  font-size: clamp(14px, calc(15 * var(--u)), 17px);
+  line-height: 1.28;
+  font-weight: 400;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, p, ul, ol, figure, blockquote {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+img,
+video,
+picture {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--ink-cream);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 200;
+  left: var(--margin);
+  top: -120px;
+  padding: 12px 18px;
+  background: var(--bg-crimson);
+  color: var(--ink-cream);
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  transition: top 0.25s var(--ease-expo);
+}
+
+.skip-link:focus {
+  top: 14px;
+}
+
+/* Reference Typography Scale */
+.h1,
+.h2,
+.h3 {
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin: 0;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.h1 {
+  font-size: clamp(58px, calc(115 * var(--u)), 132px);
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+}
+
+.h2 {
+  font-size: clamp(38px, calc(80 * var(--u)), 92px);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+.h3 {
+  font-size: clamp(17px, calc(25 * var(--u)), 28px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.label-sm {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 1024px) {
+  body {
+    font-size: 14px;
+  }
+  .h1 {
+    font-size: clamp(44px, 13.8vw, 66px);
+  }
+  .h2 {
+    font-size: clamp(32px, 9.2vw, 48px);
+  }
+  .h3 {
+    font-size: clamp(16px, 4.5vw, 24px);
+  }
+}
+
+/* Signature Reference Hairline Underline */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  text-transform: uppercase;
+  padding-bottom: 3px;
+}
+
+.editorial-link::after {
+  content: "";
+  width: 100%;
+  height: 1px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 0% 100%;
+  transition: transform 0.9s var(--ease-underline);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after,
+.editorial-link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Editorial Pill Button */
+.editorial-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid var(--hairline-strong);
+  color: var(--ink-cream);
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  transition: background-color 0.35s var(--ease-expo), color 0.35s var(--ease-expo), border-color 0.35s var(--ease-expo);
+}
+
+.editorial-btn:hover,
+.editorial-btn:focus-visible {
+  background: var(--ink-cream);
+  color: var(--bg-black);
+  border-color: var(--ink-cream);
+}
+
+.editorial-btn--crimson {
+  background: var(--bg-crimson);
+  border-color: var(--bg-crimson);
+  color: var(--ink-cream);
+}
+
+.editorial-btn--crimson:hover,
+.editorial-btn--crimson:focus-visible {
+  background: var(--ink-cream);
+  color: var(--bg-black);
+  border-color: var(--ink-cream);
+}
+
+/* Film Grain Overlay (#noise from UI Reference using procedural SVG noise — zero reference media) */
+#noise {
+  width: 100vw;
+  height: 100lvh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.055;
+  mix-blend-mode: plus-lighter;
+}
+
+#noise::after {
+  content: "";
+  width: 180%;
+  height: 180%;
+  position: fixed;
+  left: -40%;
+  top: -40%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  animation: grainShift 1s steps(4) infinite;
+}
+
+@keyframes grainShift {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-6%, 5%); }
+  40% { transform: translate(-5%, -8%); }
+  60% { transform: translate(8%, 3%); }
+  80% { transform: translate(-9%, 2%); }
+  100% { transform: translate(5%, -5%); }
+}
+
+/* Scroll Reveal Animations */
+.reveal-block {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s var(--ease-expo), transform 1.1s var(--ease-expo);
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered Row Animation from Reference */
+.stagger-rows .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stagger-rows .row span {
+  display: inline-block;
+  transition: transform 1.5s var(--ease-expo), opacity 1.1s var(--ease-expo);
+}
+
+.stagger-rows:not(.is-visible) .row:nth-child(odd) span {
+  opacity: 0;
+  transform: translateX(34px);
+}
+
+.stagger-rows:not(.is-visible) .row:nth-child(even) span {
+  opacity: 0;
+  transform: translateX(-34px);
+}
+
+.stagger-rows.is-visible .row:nth-child(1) span { transition-delay: 0.08s; }
+.stagger-rows.is-visible .row:nth-child(2) span { transition-delay: 0.16s; }
+.stagger-rows.is-visible .row:nth-child(3) span { transition-delay: 0.24s; }
+
+/* Lock scroll when modal/drawer open */
+body.has-overlay {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  #noise::after {
+    animation: none !important;
+  }
+  .reveal-block,
+  .stagger-rows .row span {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
