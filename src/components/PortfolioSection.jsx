@@ -3,7 +3,7 @@ import { filmsCatalog, portfolioCategories, portfolioItems } from '../data/portf
 import { useReveal } from '../hooks/useReveal';
 
 export function PortfolioSection({ activeCategory, onCategoryChange, onOpenViewer }) {
-  const [ref, isVisible] = useReveal({ threshold: 0.06 });
+  const [headerRef, headerVisible] = useReveal();
 
   const filteredItems = useMemo(() => {
     if (activeCategory === 'films') {
@@ -24,11 +24,13 @@ export function PortfolioSection({ activeCategory, onCategoryChange, onOpenViewe
   return (
     <section
       id="portfolio"
-      ref={ref}
-      className={`portfolio-section reveal-block${isVisible ? ' is-visible' : ''}`}
+      className="portfolio-section"
       aria-labelledby="portfolio-heading"
     >
-      <div className="portfolio-header">
+      <div
+        ref={headerRef}
+        className={`portfolio-header reveal-block${headerVisible ? ' is-visible' : ''}`}
+      >
         <div>
           <span className="label-sm">05 / Curated Archive</span>
           <h2 id="portfolio-heading" className="h2" style={{ marginTop: '8px' }}>

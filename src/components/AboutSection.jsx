@@ -3,17 +3,16 @@ import { useReveal } from '../hooks/useReveal';
 import charminarPortrait from '../../Assets/CyJGiClvqdR-02.jpg';
 
 export function AboutSection({ onOpenContact, onNavigate }) {
-  const [ref, isVisible] = useReveal({ threshold: 0.08 });
+  const [ref, isVisible] = useReveal();
 
   return (
     <>
       <section
         id="about"
-        ref={ref}
-        className={`about-section reveal-block${isVisible ? ' is-visible' : ''}`}
+        className="about-section"
         aria-labelledby="about-heading"
       >
-        <div className="about-story">
+        <div ref={ref} className={`about-story reveal-block${isVisible ? ' is-visible' : ''}`}>
           <span className="label-sm">07 / About the Studio</span>
           <h2 id="about-heading" className="h2">
             {studioConfig.brandName}

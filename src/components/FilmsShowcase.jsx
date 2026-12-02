@@ -3,7 +3,7 @@ import { filmsCatalog } from '../data/portfolio';
 import { useReveal } from '../hooks/useReveal';
 
 export function FilmsShowcase({ onOpenViewer }) {
-  const [ref, isVisible] = useReveal({ threshold: 0.12 });
+  const [ref, isVisible] = useReveal();
   const [featuredIndex, setFeaturedIndex] = useState(0);
   const featured = filmsCatalog[featuredIndex];
 

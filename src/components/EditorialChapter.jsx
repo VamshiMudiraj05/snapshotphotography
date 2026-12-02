@@ -84,7 +84,7 @@ function ChapterCard({ chapter, onOpenViewer }) {
 }
 
 export function EditorialChapter({ chapter, onOpenViewer, onSelectCategory }) {
-  const [ref, isVisible] = useReveal({ threshold: 0.14 });
+  const [ref, isVisible] = useReveal();
   const variantClass = `chapter--${chapter.variant}`;
 
   const metadataBlock = (

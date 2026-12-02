@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 export function useReveal(options = {}) {
-  const { threshold = 0.14, rootMargin = '0px 0px -6% 0px', once = true } = options;
+  const { threshold = 0, rootMargin = '0px 0px -30px 0px', once = true } = options;
   const ref = useRef(null);
   const [visible, setVisible] = useState(() => {
     if (typeof window === 'undefined') return true;
@@ -11,6 +11,12 @@ export function useReveal(options = {}) {
   useEffect(() => {
     const el = ref.current;
     if (!el || visible) return;
+
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      setVisible(true);
+      return;
+    }
 
     if (!('IntersectionObserver' in window)) {
       setVisible(true);

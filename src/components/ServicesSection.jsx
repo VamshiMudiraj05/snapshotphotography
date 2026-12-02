@@ -3,21 +3,25 @@ import { servicesList } from '../data/services';
 import { useReveal } from '../hooks/useReveal';
 
 export function ServicesSection({ onEnquireService }) {
-  const [ref, isVisible] = useReveal({ threshold: 0.08 });
+  const [headerRef, headerVisible] = useReveal();
   const [activeIndex, setActiveIndex] = useState(0);
   const activeService = servicesList[activeIndex];
 
   return (
     <section
       id="services"
-      ref={ref}
-      className={`services-section reveal-block${isVisible ? ' is-visible' : ''}`}
+      className="services-section"
       aria-labelledby="services-heading"
     >
-      <span className="label-sm">06 / Photography &amp; Film Services</span>
-      <h2 id="services-heading" className="h2" style={{ marginTop: '8px' }}>
-        What We Shoot
-      </h2>
+      <div
+        ref={headerRef}
+        className={`reveal-block${headerVisible ? ' is-visible' : ''}`}
+      >
+        <span className="label-sm">06 / Photography &amp; Film Services</span>
+        <h2 id="services-heading" className="h2" style={{ marginTop: '8px' }}>
+          What We Shoot
+        </h2>
+      </div>
 
       <div className="services-layout">
         <ul className="services-list">
